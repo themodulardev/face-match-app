@@ -1,0 +1,27 @@
+<script>
+async function takeSnapshot() {
+    const video = document.getElementById("video");
+
+    // Draw video frame to canvas
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0);
+
+    // Convert to base64
+    const base64 = canvas.toDataURL("image/jpeg");
+
+    // Send to backend
+    const resp = await fetch("/mark_attendance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: base64 })
+    });
+
+    const result = await resp.json();
+    console.log(result);
+    alert(result.message);
+}
+</script>

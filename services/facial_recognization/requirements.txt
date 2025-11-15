@@ -1,0 +1,10 @@
+flask
+opencv-python
+mediapipe
+numpy
+
+# macOS
+tensorflow-macos; platform_system == "Darwin"
+
+# Raspberry Pi (TFLite)
+tflite-runtime; platform_machine == "armv7l" or platform_machine == "aarch64"

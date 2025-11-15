@@ -1,0 +1,12 @@
+services:
+  face_dashboard:
+    build: .
+    container_name: face_dashboard
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "5202:5202"
+    devices:
+      - "/dev/video0:/dev/video0"
+    volumes:
+      - .:/app
